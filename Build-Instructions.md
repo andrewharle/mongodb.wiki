@@ -18,4 +18,28 @@ gbp import-orig --sign-tags --keyid=0CDEA3BBE213DA29 --uscan
 gbp pq rebase && gbp pq export
 gbp dch --snapshot --auto ./debian
 ```
+# How to create quilt patches
+
+Prior to working on the source, create a new branch from a clean source (`dh clean`).
+
+```sh
+git branch newpatch && git checkout newpatch
+dpkg-source --commit
+```
+Now one can work on the patches and commit etc.
+
+Then rerun `dpkg-source --commit` to create the patch.
+
+It may be desirable to cherry pick the patch onto another branch.
+
+# Building
+
+```sh
+git checkout debian/buster && git merge master
+gbp dch --debian-branch=debian/buster --snapshot --auto ./debian
+gbp buildpackage --git-ignore-new --git-upstream-tag='v%(version)s' --git-builder=DEB_BUILD_OPTIONS=parallel=12 sbuild --chroot=buster-amd64-sbuild --host=armhf --profiles=cross --keyid=XXXXXXXXXXXX
+```
+
+
+
 
