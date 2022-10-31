@@ -37,7 +37,9 @@ It may be desirable to cherry pick the patch onto another branch.
 ```sh
 git checkout debian/buster && git merge master
 gbp dch --debian-branch=debian/buster --snapshot --auto ./debian
-gbp buildpackage --git-ignore-new --git-upstream-tag='v%(version)s' --git-builder=DEB_BUILD_OPTIONS=parallel=12 sbuild --chroot=buster-amd64-sbuild --host=armhf --profiles=cross --keyid=XXXXXXXXXXXX
+gbp buildpackage --git-ignore-new --git-upstream-tag='v%(version)s' 
+--git-builder=DEB_BUILD_OPTIONS=parallel=12 sbuild --chroot=buster-amd64-sbuild 
+--host=armhf --profiles=cross --keyid=XXXXXXXXXXXX
 ```
 
 
