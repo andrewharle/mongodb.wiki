@@ -42,6 +42,12 @@ gbp buildpackage --git-ignore-new --git-upstream-tag='v%(version)s' \
 --host=armhf --profiles=cross --keyid=XXXXXXXXXXXX
 ```
 
+# Release
+
+```sh
+gbp dch --ignore-branch --auto -R --distribution=experimental --git-author
+git commit --amend -m "Release w.z.y-z" -S
+```
 
 
 
